@@ -1,0 +1,29 @@
+[project]
+name = "engineering_team"
+version = "0.1.0"
+description = "EngineeringTeam multi-agent software engineering crew powered by Gemini, Gradio, and Telegram"
+authors = [{ name = "Engineering Team", email = "team@example.com" }]
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "crewai[tools]>=1.15.19",
+    "google-genai>=1.0.0",
+    "gradio>=5.0.0",
+    "python-dotenv>=1.0.0",
+    "requests>=2.31.0",
+]
+
+[project.scripts]
+engineering_team = "engineering_team.main:run"
+run_crew = "engineering_team.main:run"
+gradio_app = "engineering_team.ui:launch"
+train = "engineering_team.main:train"
+replay = "engineering_team.main:replay"
+test = "engineering_team.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.crewai]
+type = "crew"
+project_id = "b85245e0-93d8-4b54-9137-fcc5a80d5a1e"
